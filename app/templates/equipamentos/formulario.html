@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ 'Editar Equipamento' if equipamento else 'Novo Equipamento' }}{% endblock %}
+
+{% block conteudo %}
+<h2>{{ 'Editar Equipamento' if equipamento else 'Novo Equipamento' }}</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Cliente *</label>
+        <select name="cliente_id" class="form-select" required>
+            <option value="">Selecione...</option>
+            {% for c in clientes %}
+            <option value="{{ c.id }}" {% if equipamento and equipamento.cliente_id == c.id %}selected{% endif %}>{{ c.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Tipo *</label>
+        <input type="text" name="tipo" class="form-control" required placeholder="Ex: Notebook, Celular, TV" value="{{ equipamento.tipo if equipamento else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Marca</label>
+        <input type="text" name="marca" class="form-control" value="{{ equipamento.marca if equipamento else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Modelo</label>
+        <input type="text" name="modelo" class="form-control" value="{{ equipamento.modelo if equipamento else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Número de Série</label>
+        <input type="text" name="numero_serie" class="form-control" value="{{ equipamento.numero_serie if equipamento else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Observações</label>
+        <textarea name="observacoes" class="form-control" rows="3">{{ equipamento.observacoes if equipamento else '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{{ url_for('listar_equipamentos') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

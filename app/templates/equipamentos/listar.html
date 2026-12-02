@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block titulo %}Equipamentos{% endblock %}
+
+{% block conteudo %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Equipamentos</h2>
+    <a href="{{ url_for('novo_equipamento') }}" class="btn btn-primary">Novo Equipamento</a>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Tipo</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Nº Série</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for eq in equipamentos %}
+        <tr>
+            <td>{{ eq.cliente.nome }}</td>
+            <td>{{ eq.tipo }}</td>
+            <td>{{ eq.marca or '-' }}</td>
+            <td>{{ eq.modelo or '-' }}</td>
+            <td>{{ eq.numero_serie or '-' }}</td>
+            <td>
+                <a href="{{ url_for('editar_equipamento', id=eq.id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form action="{{ url_for('excluir_equipamento', id=eq.id) }}" method="post" class="d-inline" onsubmit="return confirm('Excluir este equipamento?')">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">Nenhum equipamento cadastrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

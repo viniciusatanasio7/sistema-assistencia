@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block titulo %}Cliente: {{ cliente.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ cliente.nome }}</h2>
+    <div>
+        <a href="{{ url_for('editar_cliente', id=cliente.id) }}" class="btn btn-secondary">Editar</a>
+        <a href="{{ url_for('listar_clientes') }}" class="btn btn-outline-secondary">Voltar</a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <p><strong>Telefone:</strong> {{ cliente.telefone or '-' }}</p>
+        <p><strong>Email:</strong> {{ cliente.email or '-' }}</p>
+        <p><strong>Endereço:</strong> {{ cliente.endereco or '-' }}</p>
+        <p><strong>Cadastrado em:</strong> {{ cliente.data_cadastro.strftime('%d/%m/%Y') }}</p>
+    </div>
+</div>
+
+<h4>Equipamentos</h4>
+<table class="table table-sm mb-4">
+    <thead>
+        <tr>
+            <th>Tipo</th>
+            <th>Marca/Modelo</th>
+            <th>Nº Série</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for eq in cliente.equipamentos %}
+        <tr>
+            <td>{{ eq.tipo }}</td>
+            <td>{{ eq.marca or '' }} {{ eq.modelo or '' }}</td>
+            <td>{{ eq.numero_serie or '-' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">Nenhum equipamento cadastrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>Histórico de Ordens de Serviço</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Equipamento</th>
+            <th>Defeito</th>
+            <th>Status</th>
+            <th>Abertura</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ordem in cliente.ordens | sort(attribute='data_abertura', reverse=True) %}
+        <tr>
+            <td>{{ ordem.id }}</td>
+            <td>{{ ordem.equipamento.tipo }}</td>
+            <td>{{ ordem.defeito_relatado[:50] }}{% if ordem.defeito_relatado|length > 50 %}...{% endif %}</td>
+            <td>{{ ordem.status | replace('_', ' ') | title }}</td>
+            <td>{{ ordem.data_abertura.strftime('%d/%m/%Y') }}</td>
+            <td><a href="{{ url_for('detalhe_ordem', id=ordem.id) }}" class="btn btn-sm btn-outline-primary">Ver</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">Nenhuma ordem de serviço.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

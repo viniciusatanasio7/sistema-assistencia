@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ 'Editar Cliente' if cliente else 'Novo Cliente' }}{% endblock %}
+
+{% block conteudo %}
+<h2>{{ 'Editar Cliente' if cliente else 'Novo Cliente' }}</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Nome *</label>
+        <input type="text" name="nome" class="form-control" required value="{{ cliente.nome if cliente else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Telefone</label>
+        <input type="text" name="telefone" class="form-control" value="{{ cliente.telefone if cliente else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" value="{{ cliente.email if cliente else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Endereço</label>
+        <input type="text" name="endereco" class="form-control" value="{{ cliente.endereco if cliente else '' }}">
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{{ url_for('listar_clientes') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

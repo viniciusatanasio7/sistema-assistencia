@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nova Ordem de Serviço{% endblock %}
+
+{% block conteudo %}
+<h2>Nova Ordem de Serviço</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Equipamento *</label>
+        <select name="equipamento_id" class="form-select" required>
+            <option value="">Selecione o equipamento...</option>
+            {% for eq in equipamentos %}
+            <option value="{{ eq.id }}">{{ eq.cliente.nome }} - {{ eq.tipo }} {{ eq.marca or '' }} {{ eq.modelo or '' }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Defeito Relatado *</label>
+        <textarea name="defeito_relatado" class="form-control" rows="4" required placeholder="Descreva o problema informado pelo cliente"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Abrir Ordem</button>
+    <a href="{{ url_for('listar_ordens') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block titulo %}Dashboard - Assistência Técnica{% endblock %}
+
+{% block conteudo %}
+<h2 class="mb-4">Visão Geral</h2>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Informação</th>
+            <th>Quantidade</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Clientes</td>
+            <td>{{ total_clientes }}</td>
+        </tr>
+        <tr>
+            <td>Equipamentos</td>
+            <td>{{ total_equipamentos }}</td>
+        </tr>
+        <tr>
+            <td>Ordens Totais</td>
+            <td>{{ total_ordens }}</td>
+        </tr>
+        <tr>
+            <td>Ordens Abertas</td>
+            <td>{{ ordens_abertas }}</td>
+        </tr>
+        <tr>
+            <td>Ordens em Andamento</td>
+            <td>{{ ordens_em_andamento }}</td>
+        </tr>
+        <tr>
+            <td>Ordens Concluídas</td>
+            <td>{{ ordens_concluidas }}</td>
+        </tr>
+    </tbody>
+</table>
+{% endblock %}
