@@ -31,5 +31,22 @@ footer {
 }
 
 .barra-topo {
-    background-color: #4da3ff;
+    background: linear-gradient(to top, #0a3d6e, #4da3ff);
+}
+
+.barra-topo .nav-link {
+    color: #ffffff !important;
+}
+
+.barra-topo .nav-link:hover,
+.barra-topo .nav-link:focus {
+    color: #a8b8c8 !important;
+}
+
+.barra-topo .navbar-brand {
+    color: #ffffff !important;
+}
+
+.barra-topo .navbar-brand {
+    margin-right: 2.5rem;
 }
