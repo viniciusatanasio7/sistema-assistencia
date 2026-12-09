@@ -1,42 +1,19 @@
 {% extends "base.html" %}
 
-{% block titulo %}Dashboard - Assistência Técnica{% endblock %}
+{% block titulo %}Bem-vindo - Assistência Técnica{% endblock %}
 
 {% block conteudo %}
-<h2 class="mb-4">Visão Geral</h2>
+<h2 class="mb-4">Bem-vindo ao Sistema de Assistência Técnica</h2>
 
-<table class="table table-striped table-hover">
-    <thead>
-        <tr>
-            <th>Informação</th>
-            <th>Quantidade</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Clientes</td>
-            <td>{{ total_clientes }}</td>
-        </tr>
-        <tr>
-            <td>Equipamentos</td>
-            <td>{{ total_equipamentos }}</td>
-        </tr>
-        <tr>
-            <td>Ordens Totais</td>
-            <td>{{ total_ordens }}</td>
-        </tr>
-        <tr>
-            <td>Ordens Abertas</td>
-            <td>{{ ordens_abertas }}</td>
-        </tr>
-        <tr>
-            <td>Ordens em Andamento</td>
-            <td>{{ ordens_em_andamento }}</td>
-        </tr>
-        <tr>
-            <td>Ordens Concluídas</td>
-            <td>{{ ordens_concluidas }}</td>
-        </tr>
-    </tbody>
-</table>
+<p class="lead">Este sistema foi desenvolvido para facilitar o gerenciamento de serviços de assistência técnica.</p>
+
+<h4 class="mt-4">Como usar</h4>
+<ul>
+    <li><strong>Clientes:</strong> Cadastre os clientes que trazem equipamentos para reparo.</li>
+    <li><strong>Equipamentos:</strong> Registre os equipamentos de cada cliente (notebook, celular, TV, etc.).</li>
+    <li><strong>Ordens de Serviço:</strong> Abra uma ordem de serviço selecionando o equipamento, registre o defeito, diagnóstico e acompanhe o status do reparo.</li>
+    <li><strong>Dashboard:</strong> Veja um resumo geral das quantidades de clientes, equipamentos e ordens.</li>
+</ul>
+
+<p class="mt-4">Use o menu acima para navegar entre as seções do sistema.</p>
 {% endblock %}

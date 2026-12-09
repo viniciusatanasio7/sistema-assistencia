@@ -9,9 +9,9 @@ def bem_vindo():
 
 @app.route('/')
 def inicio():
-    return render_template('bem_vindo.html')
+    return render_template('index.html')
 
-@app.route('/inicio')
+@app.route('/dashboard')
 def dashboard():
     total_clientes = Cliente.query.count()
     total_equipamentos = Equipamento.query.count()
@@ -20,7 +20,7 @@ def dashboard():
     ordens_em_andamento = OrdemServico.query.filter_by(status='em_andamento').count()
     ordens_concluidas = OrdemServico.query.filter(OrdemServico.status.in_(['concluido', 'entregue'])).count()
     
-    return render_template('index.html',
+    return render_template('dashboard.html',
                          total_clientes=total_clientes,
                          total_equipamentos=total_equipamentos,
                          total_ordens=total_ordens,
