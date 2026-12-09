@@ -3,6 +3,10 @@ from app import app, db
 from app.models import Cliente, Equipamento, OrdemServico
 from datetime import datetime
 
+@app.route('/bem-vindo')
+def bem_vindo():
+    return render_template('bem_vindo.html')
+
 @app.route('/')
 def inicio():
     total_clientes = Cliente.query.count()
