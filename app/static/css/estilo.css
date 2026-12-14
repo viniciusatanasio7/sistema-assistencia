@@ -50,3 +50,8 @@ footer {
 .barra-topo .navbar-brand {
     margin-right: 2.5rem;
 }
+
+.barra-topo .navbar-brand img {
+    height: 36px;
+    width: auto;
+}
