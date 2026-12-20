@@ -13,7 +13,7 @@
     <div class="card-body">
         <div class="row">
             <div class="col-md-6">
-                <p><strong>Cliente:</strong> <a href="{{ url_for('detalhe_cliente', id=ordem.cliente.id) }}">{{ ordem.cliente.nome }}</a></p>
+                <p><strong>Cliente:</strong> {{ ordem.cliente.nome }}</p>
                 <p><strong>Equipamento:</strong> {{ ordem.equipamento.tipo }} {{ ordem.equipamento.marca or '' }} {{ ordem.equipamento.modelo or '' }}</p>
                 <p><strong>Nº Série:</strong> {{ ordem.equipamento.numero_serie or '-' }}</p>
             </div>

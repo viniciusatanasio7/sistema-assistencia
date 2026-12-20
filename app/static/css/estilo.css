@@ -31,7 +31,7 @@ footer {
 }
 
 .barra-topo {
-    background: linear-gradient(to top, #4da3ff, #2c81d1);
+    background-color: #2047a3;
 }
 
 .barra-topo .nav-link {
@@ -45,13 +45,42 @@ footer {
 
 .barra-topo .navbar-brand {
     color: #ffffff !important;
-}
-
-.barra-topo .navbar-brand {
     margin-right: 2.5rem;
 }
 
 .barra-topo .navbar-brand img {
     height: 36px;
     width: auto;
+}
+
+.table thead th {
+    background-color: #c5d0dc;
+    color: #1a1a1a;
+    font-weight: 600;
+    border-bottom: 1px solid #b0bcc8;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #e8eef3;
+}
+
+.table-striped > tbody > tr:nth-of-type(even) > * {
+    background-color: #ffffff;
+}
+
+.table-hover > tbody > tr:hover > * {
+    --bs-table-bg-state: transparent !important;
+    background-color: inherit !important;
+    color: inherit !important;
+    box-shadow: none !important;
+}
+
+.table-striped.table-hover > tbody > tr:nth-of-type(odd):hover > * {
+    --bs-table-bg-state: #e8eef3 !important;
+    background-color: #e8eef3 !important;
+}
+
+.table-striped.table-hover > tbody > tr:nth-of-type(even):hover > * {
+    --bs-table-bg-state: #ffffff !important;
+    background-color: #ffffff !important;
 }
