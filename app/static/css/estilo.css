@@ -53,15 +53,15 @@ footer {
     width: auto;
 }
 
-.table thead th {
-    background-color: #c5d0dc;
-    color: #1a1a1a;
+.table th {
+    background-color: #dee2e6 !important;
+    border-color: #ced4da;
+    color: #212529;
     font-weight: 600;
-    border-bottom: 1px solid #b0bcc8;
 }
 
 .table-striped > tbody > tr:nth-of-type(odd) > * {
-    background-color: #e8eef3;
+    background-color: #f1f3f5;
 }
 
 .table-striped > tbody > tr:nth-of-type(even) > * {
@@ -76,8 +76,8 @@ footer {
 }
 
 .table-striped.table-hover > tbody > tr:nth-of-type(odd):hover > * {
-    --bs-table-bg-state: #e8eef3 !important;
-    background-color: #e8eef3 !important;
+    --bs-table-bg-state: #f1f3f5 !important;
+    background-color: #f1f3f5 !important;
 }
 
 .table-striped.table-hover > tbody > tr:nth-of-type(even):hover > * {
