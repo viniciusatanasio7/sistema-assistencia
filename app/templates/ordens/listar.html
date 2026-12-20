@@ -47,7 +47,7 @@
             <td><span class="badge bg-secondary">{{ ordem.status | replace('_', ' ') | title }}</span></td>
             <td>{{ ordem.data_abertura.strftime('%d/%m/%Y') }}</td>
             <td>R$ {{ "%.2f"|format(ordem.valor or 0) }}</td>
-            <td><a href="{{ url_for('detalhe_ordem', id=ordem.id) }}" class="btn btn-sm btn-outline-primary">Ver / Atualizar</a></td>
+            <td><a href="{{ url_for('detalhe_ordem', id=ordem.id) }}" class="btn btn-sm btn-primary">Ver / Atualizar</a></td>
         </tr>
         {% else %}
         <tr><td colspan="7" class="text-center">Nenhuma ordem encontrada.</td></tr>
