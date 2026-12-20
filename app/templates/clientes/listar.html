@@ -8,6 +8,12 @@
     <a href="{{ url_for('novo_cliente') }}" class="btn btn-primary">Novo Cliente</a>
 </div>
 
+<form method="get" class="row g-2 mb-4 align-items-center">
+    <div class="col-md-4">
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}" onchange="this.form.submit()">
+    </div>
+</form>
+
 <table class="table table-striped">
     <thead>
         <tr>
@@ -26,7 +32,7 @@
             <td>{{ cliente.email or '-' }}</td>
             <td>{{ cliente.data_cadastro.strftime('%d/%m/%Y') }}</td>
             <td>
-                <a href="{{ url_for('detalhe_cliente', id=cliente.id) }}" class="btn btn-sm btn-primary"">Ver</a>
+                <a href="{{ url_for('detalhe_cliente', id=cliente.id) }}" class="btn btn-sm btn-primary">Ver</a>
                 <a href="{{ url_for('editar_cliente', id=cliente.id) }}" class="btn btn-sm btn-secondary">Editar</a>
                 <form action="{{ url_for('excluir_cliente', id=cliente.id) }}" method="post" class="d-inline" onsubmit="return confirm('Excluir este cliente e todos os dados relacionados?')">
                     <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
@@ -34,7 +40,7 @@
             </td>
         </tr>
         {% else %}
-        <tr><td colspan="5" class="text-center">Nenhum cliente cadastrado.</td></tr>
+        <tr><td colspan="5" class="text-center">Nenhum cliente encontrado.</td></tr>
         {% endfor %}
     </tbody>
 </table>

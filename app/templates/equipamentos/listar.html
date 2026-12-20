@@ -8,6 +8,20 @@
     <a href="{{ url_for('novo_equipamento') }}" class="btn btn-primary">Novo Equipamento</a>
 </div>
 
+<form method="get" class="row g-2 mb-4 align-items-center">
+    <div class="col-md-4">
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome do cliente..." value="{{ busca or '' }}" onchange="this.form.submit()">
+    </div>
+    <div class="col-md-3">
+        <select name="tipo" class="form-select" onchange="this.form.submit()">
+            <option value="">Filtrar tipo</option>
+            {% for t in tipos %}
+            <option value="{{ t }}" {% if tipo_filtro == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+
 <table class="table table-striped">
     <thead>
         <tr>
@@ -28,14 +42,14 @@
             <td>{{ eq.modelo or '-' }}</td>
             <td>{{ eq.numero_serie or '-' }}</td>
             <td>
-                <a href="{{ url_for('editar_equipamento', id=eq.id) }}" class="btn btn-sm btn-primary">Editar</a>
+                <a href="{{ url_for('editar_equipamento', id=eq.id) }}" class="btn btn-sm btn-secondary">Editar</a>
                 <form action="{{ url_for('excluir_equipamento', id=eq.id) }}" method="post" class="d-inline" onsubmit="return confirm('Excluir este equipamento?')">
                     <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
                 </form>
             </td>
         </tr>
         {% else %}
-        <tr><td colspan="6" class="text-center">Nenhum equipamento cadastrado.</td></tr>
+        <tr><td colspan="6" class="text-center">Nenhum equipamento encontrado.</td></tr>
         {% endfor %}
     </tbody>
 </table>

@@ -30,8 +30,12 @@ def dashboard():
 
 @app.route('/clientes')
 def listar_clientes():
-    clientes = Cliente.query.order_by(Cliente.nome).all()
-    return render_template('clientes/listar.html', clientes=clientes)
+    busca = request.args.get('busca', '').strip()
+    query = Cliente.query
+    if busca:
+        query = query.filter(Cliente.nome.ilike(f'%{busca}%'))
+    clientes = query.order_by(Cliente.nome).all()
+    return render_template('clientes/listar.html', clientes=clientes, busca=busca)
 
 @app.route('/clientes/novo', methods=['GET', 'POST'])
 def novo_cliente():
@@ -76,8 +80,27 @@ def excluir_cliente(id):
 
 @app.route('/equipamentos')
 def listar_equipamentos():
-    equipamentos = Equipamento.query.join(Cliente).order_by(Cliente.nome).all()
-    return render_template('equipamentos/listar.html', equipamentos=equipamentos)
+    busca = request.args.get('busca', '').strip()
+    tipo_filtro = request.args.get('tipo', '').strip()
+
+    query = Equipamento.query.join(Cliente)
+    if busca:
+        query = query.filter(Cliente.nome.ilike(f'%{busca}%'))
+    if tipo_filtro:
+        query = query.filter(Equipamento.tipo.ilike(f'%{tipo_filtro}%'))
+
+    equipamentos = query.order_by(Cliente.nome).all()
+
+    tipos = db.session.query(Equipamento.tipo).distinct().order_by(Equipamento.tipo).all()
+    tipos = [t[0] for t in tipos if t[0]]
+
+    return render_template(
+        'equipamentos/listar.html',
+        equipamentos=equipamentos,
+        busca=busca,
+        tipo_filtro=tipo_filtro,
+        tipos=tipos
+    )
 
 @app.route('/equipamentos/novo', methods=['GET', 'POST'])
 def novo_equipamento():
@@ -124,11 +147,21 @@ def excluir_equipamento(id):
 @app.route('/ordens')
 def listar_ordens():
     status_filtro = request.args.get('status', '')
-    query = OrdemServico.query
+    busca = request.args.get('busca', '').strip()
+
+    query = OrdemServico.query.join(Cliente)
     if status_filtro:
-        query = query.filter_by(status=status_filtro)
+        query = query.filter(OrdemServico.status == status_filtro)
+    if busca:
+        query = query.filter(Cliente.nome.ilike(f'%{busca}%'))
+
     ordens = query.order_by(OrdemServico.data_abertura.desc()).all()
-    return render_template('ordens/listar.html', ordens=ordens, status_filtro=status_filtro)
+    return render_template(
+        'ordens/listar.html',
+        ordens=ordens,
+        status_filtro=status_filtro,
+        busca=busca
+    )
 
 @app.route('/ordens/nova', methods=['GET', 'POST'])
 def nova_ordem():

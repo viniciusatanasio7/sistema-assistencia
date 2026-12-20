@@ -8,21 +8,19 @@
     <a href="{{ url_for('nova_ordem') }}" class="btn btn-primary">Nova Ordem</a>
 </div>
 
-<form method="get" class="mb-3">
-    <div class="row g-2 align-items-center">
-        <div class="col-auto">
-            <label>Filtrar por status:</label>
-        </div>
-        <div class="col-auto">
-            <select name="status" class="form-select" onchange="this.form.submit()">
-                <option value="">Todos</option>
-                <option value="aberto" {% if status_filtro == 'aberto' %}selected{% endif %}>Aberto</option>
-                <option value="em_andamento" {% if status_filtro == 'em_andamento' %}selected{% endif %}>Em Andamento</option>
-                <option value="aguardando_peca" {% if status_filtro == 'aguardando_peca' %}selected{% endif %}>Aguardando Peça</option>
-                <option value="concluido" {% if status_filtro == 'concluido' %}selected{% endif %}>Concluído</option>
-                <option value="entregue" {% if status_filtro == 'entregue' %}selected{% endif %}>Entregue</option>
-            </select>
-        </div>
+<form method="get" class="row g-2 mb-4 align-items-center">
+    <div class="col-md-4">
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome do cliente..." value="{{ busca or '' }}" onchange="this.form.submit()">
+    </div>
+    <div class="col-md-3">
+        <select name="status" class="form-select" onchange="this.form.submit()">
+            <option value="">Filtrar status</option>
+            <option value="aberto" {% if status_filtro == 'aberto' %}selected{% endif %}>Aberto</option>
+            <option value="em_andamento" {% if status_filtro == 'em_andamento' %}selected{% endif %}>Em Andamento</option>
+            <option value="aguardando_peca" {% if status_filtro == 'aguardando_peca' %}selected{% endif %}>Aguardando Peça</option>
+            <option value="concluido" {% if status_filtro == 'concluido' %}selected{% endif %}>Concluído</option>
+            <option value="entregue" {% if status_filtro == 'entregue' %}selected{% endif %}>Entregue</option>
+        </select>
     </div>
 </form>
 
