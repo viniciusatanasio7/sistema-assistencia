@@ -7,7 +7,7 @@
 
 <form method="post">
     <div class="mb-3">
-        <label class="form-label">Cliente *</label>
+        <label class="form-label">Cliente:</label>
         <select name="cliente_id" class="form-select" required>
             <option value="">Selecione...</option>
             {% for c in clientes %}
@@ -16,23 +16,23 @@
         </select>
     </div>
     <div class="mb-3">
-        <label class="form-label">Tipo *</label>
+        <label class="form-label">Tipo:</label>
         <input type="text" name="tipo" class="form-control" required placeholder="Ex: Notebook, Celular, TV" value="{{ equipamento.tipo if equipamento else '' }}">
     </div>
     <div class="mb-3">
-        <label class="form-label">Marca</label>
+        <label class="form-label">Marca:</label>
         <input type="text" name="marca" class="form-control" value="{{ equipamento.marca if equipamento else '' }}">
     </div>
     <div class="mb-3">
-        <label class="form-label">Modelo</label>
+        <label class="form-label">Modelo:</label>
         <input type="text" name="modelo" class="form-control" value="{{ equipamento.modelo if equipamento else '' }}">
     </div>
     <div class="mb-3">
-        <label class="form-label">Número de Série</label>
+        <label class="form-label">Número de Série:</label>
         <input type="text" name="numero_serie" class="form-control" value="{{ equipamento.numero_serie if equipamento else '' }}">
     </div>
     <div class="mb-3">
-        <label class="form-label">Observações</label>
+        <label class="form-label">Observações:</label>
         <textarea name="observacoes" class="form-control" rows="3">{{ equipamento.observacoes if equipamento else '' }}</textarea>
     </div>
     <button type="submit" class="btn btn-primary">Salvar</button>
