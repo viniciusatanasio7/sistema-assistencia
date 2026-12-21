@@ -11,23 +11,6 @@ def bem_vindo():
 def inicio():
     return render_template('index.html')
 
-@app.route('/dashboard')
-def dashboard():
-    total_clientes = Cliente.query.count()
-    total_equipamentos = Equipamento.query.count()
-    total_ordens = OrdemServico.query.count()
-    ordens_abertas = OrdemServico.query.filter_by(status='aberto').count()
-    ordens_em_andamento = OrdemServico.query.filter_by(status='em_andamento').count()
-    ordens_concluidas = OrdemServico.query.filter(OrdemServico.status.in_(['concluido', 'entregue'])).count()
-    
-    return render_template('dashboard.html',
-                         total_clientes=total_clientes,
-                         total_equipamentos=total_equipamentos,
-                         total_ordens=total_ordens,
-                         ordens_abertas=ordens_abertas,
-                         ordens_em_andamento=ordens_em_andamento,
-                         ordens_concluidas=ordens_concluidas)
-
 @app.route('/clientes')
 def listar_clientes():
     busca = request.args.get('busca', '').strip()
